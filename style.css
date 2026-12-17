@@ -48,11 +48,23 @@ a { color: inherit; }
   font-size: .9rem;
   transition: color .2s ease;
 }
-.navbar .nav-link:hover, .navbar .nav-link:focus { color: var(--text); }
+.navbar .nav-link:hover, .navbar .nav-link:focus, .navbar .nav-link.active { color: var(--accent); }
 .navbar-toggler { border-color: var(--line); }
 .navbar-toggler:focus { box-shadow: 0 0 0 .2rem var(--accent-soft); }
 .navbar-toggler-icon {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(248,250,252,0.85)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+.scroll-progress {
+  position: fixed;
+  z-index: 1100;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--accent);
+  pointer-events: none;
 }
 
 /* Hero */
@@ -247,6 +259,33 @@ a { color: inherit; }
 .contact-link:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
 
+.scroll-top {
+  position: fixed;
+  z-index: 1020;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid rgba(16, 185, 129, .4);
+  border-radius: .8rem;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 1.35rem;
+  line-height: 1;
+  text-decoration: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(.5rem);
+  transition: opacity .2s ease, transform .2s ease, background .2s ease;
+}
+.scroll-top.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.scroll-top:hover, .scroll-top:focus-visible { background: var(--accent); color: var(--page); }
+
+.reveal { opacity: 0; transform: translateY(1rem); transition: opacity .55s ease, transform .55s ease; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
 @media (max-width: 575.98px) {
   .hero { padding: 7rem 0 5rem; }
   .section-space { padding: 4.25rem 0; }
@@ -256,4 +295,5 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .82r
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
 }

@@ -17,6 +17,8 @@
   <link href="style.css" rel="stylesheet">
 </head>
 <body>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
   <!-- Navigasi utama -->
   <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
     <div class="container">
@@ -225,6 +227,10 @@
     </section>
   </main>
 
+  <a class="scroll-top" href="#beranda" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <span aria-hidden="true">↑</span>
+  </a>
+
   <!-- Footer sederhana -->
   <footer class="py-4">
     <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
@@ -235,5 +241,6 @@
 
   <!-- Bootstrap bundle diperlukan untuk menu navigasi mobile -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
